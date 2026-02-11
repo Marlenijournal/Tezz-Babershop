@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Tezz Babershop — Premium barbershop untuk pria modern. Haircut, treatment, coloring, dan styling terbaik." />
+  <meta name="keywords"
+    content="barbershop, haircut, pria, grooming, tezz babershop, potong rambut, hair coloring, perm" />
+  <meta name="author" content="Tezz Babershop" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Tezz Babershop — Premium Barbershop" />
+  <meta property="og:description" content="Pengalaman grooming terbaik untuk pria modern. Book sekarang!" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1585747860019-8004e7de1ab8?w=1200&q=80" />
+
+  <title>Tezz Babershop - Premium Barbershop</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            outfit: ['Outfit', 'sans-serif'],
+            inter: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              DEFAULT: '#d4a853',
+              light: '#e8bc6a',
+              dark: '#b8902e',
+            },
+            dark: {
+              900: '#0a0a0a',
+              800: '#111111',
+              700: '#1a1a1a',
+              600: '#222222',
+              500: '#2a2a2a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg-[#0a0a0a] text-white font-inter antialiased">
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" class="navbar fixed top-0 left-0 w-full z-50 bg-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2">
+          <span class="text-2xl font-black font-['Outfit'] uppercase tracking-wider">
+            <span class="text-white">TEZZ</span>
+            <span class="text-[#d4a853]"> BABERSHOP</span>
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#about" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="about">About</a>
+          <a href="#services" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="services">Services</a>
+          <a href="#pricing" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="pricing">Pricing</a>
+          <a href="#testimonials" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="testimonials">Testimonials</a>
+          <a href="#gallery" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="gallery">Gallery</a>
+          <a href="#contact" class="nav-link text-gray-300 text-sm font-medium uppercase tracking-wider"
+            data-i18n-nav="contact">Contact</a>
+        </div>
+
+        <!-- Right Side: Lang Toggle + Hamburger -->
+        <div class="flex items-center gap-4">
+          <!-- Language Toggle -->
+          <div class="flex items-center bg-[#1a1a1a] rounded-full p-1 border border-[#2a2a2a]">
+            <button onclick="switchLang('id')" data-lang="id"
+              class="lang-btn px-3 py-1 rounded-full text-xs font-bold tracking-wider active">ID</button>
+            <button onclick="switchLang('en')" data-lang="en"
+              class="lang-btn px-3 py-1 rounded-full text-xs font-bold tracking-wider">EN</button>
+          </div>
+
+          <!-- Hamburger (Mobile) -->
+          <button id="hamburger" class="hamburger lg:hidden" aria-label="Toggle menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+      class="mobile-menu fixed top-20 right-0 w-72 h-[calc(100vh-80px)] bg-[#111111] border-l border-[#2a2a2a] lg:hidden z-50">
+      <div class="flex flex-col p-6 gap-1">
+        <a href="#about"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">About</a>
+        <a href="#services"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">Services</a>
+        <a href="#pricing"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">Pricing</a>
+        <a href="#testimonials"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">Testimonials</a>
+        <a href="#gallery"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">Gallery</a>
+        <a href="#contact"
+          class="text-gray-300 hover:text-[#d4a853] py-3 px-4 rounded-lg hover:bg-[#1a1a1a] text-sm font-medium uppercase tracking-wider transition-all">Contact</a>
+
+        <div class="mt-6 pt-6 border-t border-[#2a2a2a]">
+          <a href="https://wa.me/6281234567890?text=Hai%20Admin%2C%20saya%20ingin%20booking%20jadwal" target="_blank"
+            class="block bg-[#d4a853] text-black font-bold py-3 px-6 rounded-full text-center text-sm tracking-wide">
+            Book Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+  </section>
+
+  <!-- ===== ABOUT SECTION ===== -->
+  <section id="about" class="py-20 lg:py-28 bg-[#0a0a0a]">
+  </section>
+
+  <!-- ===== SERVICES SECTION ===== -->
+  <section id="services" class="py-20 lg:py-28 bg-[#111111]">
+  </section>
+
+  <!-- ===== PRICING SECTION ===== -->
+  <section id="pricing" class="py-20 lg:py-28 bg-[#0a0a0a]">
+  </section>
+
+  <!-- ===== TESTIMONIALS SECTION ===== -->
+  <section id="testimonials" class="py-20 lg:py-28 bg-[#111111]">
+  </section>
+
+  <!-- ===== GALLERY SECTION ===== -->
+  <section id="gallery" class="py-20 lg:py-28 bg-[#0a0a0a]">
+  </section>
+
+  <!-- ===== FOOTER (with Contact integrated) ===== -->
+  <footer id="contact" class="bg-[#111111] pt-20 lg:pt-28">
+    <!-- Contact content rendered by contact.js -->
+    <div id="contact-content"></div>
+
+    <!-- Footer Bottom Bar -->
+    <div class="border-t border-[#2a2a2a] mt-16 py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-2">
+            <span class="text-lg font-black font-['Outfit'] uppercase tracking-wider">
+              <span class="text-white">TEZZ</span>
+              <span class="text-[#d4a853]"> BABERSHOP</span>
+            </span>
+          </div>
+          <p class="text-gray-500 text-sm">&copy; 2026 Tezz Babershop. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS (ES Modules) ===== -->
+  <script type="module" src="js/main.js"></script>
+
+</body>
+
+</html>
